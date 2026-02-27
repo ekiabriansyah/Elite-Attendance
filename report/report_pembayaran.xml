@@ -1,0 +1,337 @@
+<odoo>
+
+    <template id="pembayaran_employee_report_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <div class="row">
+                   <div class="col-12">
+                        <div class="text-center">
+                            <h2><strong>Reporting Pembayaran</strong></h2>
+                        </div>
+                        <div>
+                            <tr>
+                                <td>Periode : </td>
+                                <td>
+                                    <span t-esc="start_date.strftime('%d-%m-%Y')"/> - 
+                                    <span t-esc="end_date.strftime('%d-%m-%Y')"/>
+                                </td>
+                            </tr>
+                        </div>
+                        <div>
+                            <tr>
+                                <td>Total Hari : </td>
+                                <td><span t-esc="work"/></td>
+                            </tr>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-bordered" style="border-style: solid">
+                    <thead>
+                        <tr>
+                            <th><span>Nama</span></th>
+                            <th><span>Tanggal</span></th>
+                            <th><span>Nama Pembayaran</span></th>
+                            <th><span>Metode Pembayaran</span></th>
+                            <th><span>Harga</span></th>
+                            <th><span>Keterangan</span></th>
+                            <th><span>Total</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="employee" t-as="emp">
+                            <!-- <t t-set="leave" t-value="emp.env['hr.leave'].search([('employee_id', '=', emp.id), ('date_from', '&gt;=', start_date), ('date_to', '&lt;=', end_date)])"/> -->
+                            <!-- <t t-set="present" t-value="len(emp.filtered(lambda x : x.check_in.date() &gt;= start_date and x.check_in.date() &lt;= end_date))"/> -->
+                            <!-- <t t-set="total_days" t-value="abs((end_date - start_date).days)"/> -->
+                            <!-- <t t-set="sick" t-value="len(leave)"/> 
+                            <t t-set="permission" t-value="work - present - sick"/> 
+                            <t t-set="absen" t-value="sick + permission"/> -->
+                            <!-- <tr>
+                                <td colspan="7" class="text-center"><span t-field="stockcards.product_id.display_name"/></td>
+                            </tr> -->
+                            <tr>
+                                <td><span t-esc="emp.emplo_ids.name"/></td>
+                                <td><span t-esc="emp.date"/></td>
+                                <td><span t-esc="emp.tagihan_id.mastertagihan_id.name"/></td>
+                                <td><span t-esc="emp.metode_pembayaran"/></td>
+                                <td><span t-esc="emp.price"/></td>
+                                <td><span t-esc="emp.description"/></td>
+                                <td><span t-esc="emp.total"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+
+    <template id="alurkas_report_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <div class="row">
+                   <div class="col-12">
+                        <div class="text-center">
+                            <h2><strong>Reporting Alur Kas</strong></h2>
+                        </div>
+                        <div>
+                            <tr>
+                                <td>Periode : </td>
+                                <td>
+                                    <span t-esc="start_date.strftime('%d-%m-%Y')"/> - 
+                                    <span t-esc="end_date.strftime('%d-%m-%Y')"/>
+                                </td>
+                            </tr>
+                        </div>
+                        <div>
+                            <tr>
+                                <td>Total Hari : </td>
+                                <td><span t-esc="work"/></td>
+                            </tr>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-bordered" style="border-style: solid">
+                    <thead>
+                        <tr>
+                            <th><span>Nama</span></th>
+                            <th><span>Tanggal</span></th>
+                            <th><span>Status</span></th>
+                            <th><span>Nama Products</span></th>
+                            <th><span>Metode Pembayaran</span></th>
+                            <th><span>Qty</span></th>
+                            <th><span>Price</span></th>
+                            <th><span>Satuan</span></th>
+                            <th><span>Total</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="employee" t-as="emp">
+                            <!-- <t t-set="leave" t-value="emp.env['hr.leave'].search([('employee_id', '=', emp.id), ('date_from', '&gt;=', start_date), ('date_to', '&lt;=', end_date)])"/> -->
+                            <!-- <t t-set="present" t-value="len(emp.filtered(lambda x : x.check_in.date() &gt;= start_date and x.check_in.date() &lt;= end_date))"/> -->
+                            <!-- <t t-set="total_days" t-value="abs((end_date - start_date).days)"/> -->
+                            <!-- <t t-set="sick" t-value="len(leave)"/> 
+                            <t t-set="permission" t-value="work - present - sick"/> 
+                            <t t-set="absen" t-value="sick + permission"/> -->
+                            <!-- <tr>
+                                <td colspan="7" class="text-center"><span t-field="stockcards.product_id.display_name"/></td>
+                            </tr> -->
+                            <tr>
+                                <td><span t-esc="emp.alurkas_id.emplo_ids.name"/></td>
+                                <td><span t-esc="emp.alurkas_id.date"/></td>
+                                <td><span t-esc="emp.alurkas_id.status"/></td>
+                                <td><span t-esc="emp.masterproduct_id.name"/></td>
+                                <td><span t-esc="emp.metode_pembelian"/></td>
+                                <td><span t-esc="emp.qty"/></td>
+                                <td><span t-esc="emp.price"/></td>
+                                <td><span t-esc="emp.satuan_id"/></td>
+                                <td><span t-esc="emp.total"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+
+
+    <template id="saldo_kas_report_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <div class="row">
+                   <div class="col-12">
+                        <div class="text-center">
+                            <h2><strong>Reporting Saldo Kas</strong></h2>
+                        </div>
+                        <div>
+                            <tr>
+                                <td>Periode : </td>
+                                <td>
+                                    <span t-esc="start_date.strftime('%d-%m-%Y')"/> - 
+                                    <span t-esc="end_date.strftime('%d-%m-%Y')"/>
+                                </td>
+                            </tr>
+                        </div>
+                        <div>
+                            <tr>
+                                <td>Total Hari : </td>
+                                <td><span t-esc="work"/></td>
+                            </tr>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-bordered" style="border-style: solid">
+                    <thead>
+                        <tr>
+                            <th><span>Ref</span></th>
+                            <th><span>Status</span></th>
+                            <th><span>Nama</span></th>
+                            <th><span>Tanggal</span></th>
+                            <th><span>Debit</span></th>
+                            <th><span>Credit</span></th>
+                            <th><span>Balance</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="employee" t-as="emp">
+                            <!-- <t t-set="leave" t-value="emp.env['hr.leave'].search([('employee_id', '=', emp.id), ('date_from', '&gt;=', start_date), ('date_to', '&lt;=', end_date)])"/> -->
+                            <!-- <t t-set="present" t-value="len(emp.filtered(lambda x : x.check_in.date() &gt;= start_date and x.check_in.date() &lt;= end_date))"/> -->
+                            <!-- <t t-set="total_days" t-value="abs((end_date - start_date).days)"/> -->
+                            <!-- <t t-set="sick" t-value="len(leave)"/> 
+                            <t t-set="permission" t-value="work - present - sick"/> 
+                            <t t-set="absen" t-value="sick + permission"/> -->
+                            <!-- <tr>
+                                <td colspan="7" class="text-center"><span t-field="stockcards.product_id.display_name"/></td>
+                            </tr> -->
+                            <tr>
+                                <td><span t-esc="emp.ref"/></td>
+                                <td><span t-esc="emp.status"/></td>
+                                <td><span t-esc="emp.employee.name"/></td>
+                                <td><span t-esc="emp.date"/></td>
+                                <td><span t-esc="emp.debit"/></td>
+                                <td><span t-esc="emp.credit"/></td>
+                                <td><span t-esc="emp.balance"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+
+
+    <template id="bukti_transfer_report_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <div class="row">
+                   <div class="col-12">
+                        <div class="text-center">
+                            <h2><strong>Reporting Bukti Transfer</strong></h2>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-bordered" style="border-style: solid">
+                    <thead>
+                        <tr>
+                            <th><span>Kode</span></th>
+                            <th><span>Nama</span></th>
+                            <th><span>Pembayaran</span></th>
+                            <th><span>Metode Transfer</span></th>
+                            <th><span>Pemilik Rekening</span></th>
+                            <th><span>Keterangan</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="employee" t-as="emp">
+                            <!-- <t t-set="leave" t-value="emp.env['hr.leave'].search([('employee_id', '=', emp.id), ('date_from', '&gt;=', start_date), ('date_to', '&lt;=', end_date)])"/> -->
+                            <!-- <t t-set="present" t-value="len(emp.filtered(lambda x : x.check_in.date() &gt;= start_date and x.check_in.date() &lt;= end_date))"/> -->
+                            <!-- <t t-set="total_days" t-value="abs((end_date - start_date).days)"/> -->
+                            <!-- <t t-set="sick" t-value="len(leave)"/> 
+                            <t t-set="permission" t-value="work - present - sick"/> 
+                            <t t-set="absen" t-value="sick + permission"/> -->
+                            <!-- <tr>
+                                <td colspan="7" class="text-center"><span t-field="stockcards.product_id.display_name"/></td>
+                            </tr> -->
+                            <tr>
+                                <td><span t-esc="emp.ref"/></td>
+                                <td><span t-esc="emp.emplo_ids.name"/></td>
+                                <td><span t-esc="emp.tagihan_ids.name"/></td>
+                                <td><span t-esc="emp.metode_transfer"/></td>
+                                <td><span t-esc="emp.pemilik_rekening.name"/></td>
+                                <td><span t-esc="emp.tujuan"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+
+
+    <template id="inventory_barang_report_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <div class="row">
+                   <div class="col-12">
+                        <div class="text-center">
+                            <h2><strong>Reporting Inventory Barang</strong></h2>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-bordered" style="border-style: solid">
+                    <thead>
+                        <tr>
+                            <th><span>Kode</span></th>
+                            <th><span>Nama Barang</span></th>
+                            <th><span>Periode Tanggal</span></th>
+                            <th><span>Quantity</span></th>
+                            <th><span>Variance</span></th>
+                            <th><span>Satuan</span></th>
+                            <th><span>Keterangan</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="employee" t-as="emp">
+                            <!-- <t t-set="leave" t-value="emp.env['hr.leave'].search([('employee_id', '=', emp.id), ('date_from', '&gt;=', start_date), ('date_to', '&lt;=', end_date)])"/> -->
+                            <!-- <t t-set="present" t-value="len(emp.filtered(lambda x : x.check_in.date() &gt;= start_date and x.check_in.date() &lt;= end_date))"/> -->
+                            <!-- <t t-set="total_days" t-value="abs((end_date - start_date).days)"/> -->
+                            <!-- <t t-set="sick" t-value="len(leave)"/> 
+                            <t t-set="permission" t-value="work - present - sick"/> 
+                            <t t-set="absen" t-value="sick + permission"/> -->
+                            <!-- <tr>
+                                <td colspan="7" class="text-center"><span t-field="stockcards.product_id.display_name"/></td>
+                            </tr> -->
+                            <tr>
+                                <td><span t-esc="emp.ref"/></td>
+                                <td><span t-esc="emp.masterproduct_id.name"/></td>
+                                <td><span t-esc="emp.date"/></td>
+                                <td><span t-esc="emp.inventory_line.qty_variance"/></td>
+                                <td><span t-esc="emp.inventory_line.variance.variance"/></td>
+                                <td><span t-esc="emp.satuan"/></td>
+                                <td><span t-esc="emp.remaks"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+
+    <template id="alurkas_report">
+        <t t-call="web.html_container">
+            <t t-call="hr_cluster.alurkas_report_document"/>
+        </t>
+    </template>
+
+
+    <template id="saldo_kas_report">
+        <t t-call="web.html_container">
+            <t t-call="hr_cluster.saldo_kas_report_document"/>
+        </t>
+    </template>
+
+
+    <template id="bukti_transfer_report">
+        <t t-call="web.html_container">
+            <t t-call="hr_cluster.bukti_transfer_report_document"/>
+        </t>
+    </template>
+
+
+    <template id="inventory_barang_report">
+        <t t-call="web.html_container">
+            <t t-call="hr_cluster.inventory_barang_report_document"/>
+        </t>
+    </template>
+
+
+    <template id="pembayaran_employee_report">
+        <t t-call="web.html_container">
+            <t t-call="hr_cluster.pembayaran_employee_report_document"/>
+        </t>
+    </template>
+
+</odoo>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="denda_absensi_tree" model="ir.ui.view">
+        <field name="name">denda.absensi.tree</field>
+        <field name="model">denda.absensi</field>
+        <field name="arch" type="xml">
+            <tree string="List Denda Absen Warga" edit="1" create="1">
+                <field name="nama"/>
+                <field name="tanggal_awal"/>
+                <field name="tanggal_akhir"/>
+                <field name="nominal"/>
+                <field name="status"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="forget_in_or_out_search" model="ir.ui.view">
+        <field name="name">forget.in.or.out.tree</field>
+        <field name="model">forget.in.out</field>
+        <field name="arch" type="xml">
+            <search string="Search Pengajuan Forget Absen">
+                <field name="employee_id"/>
+                <field name="nsi"/>
+                <field name="state"/>
+                <filter name="need_approve" 
+                    string="To Approve" 
+                    domain="[('state', 'in', ('to_approve', 'approve', 'refuse'))]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="forget_in_or_out_tree" model="ir.ui.view">
+        <field name="name">forget.in.or.out.tree</field>
+        <field name="model">forget.in.out</field>
+        <field name="arch" type="xml">
+            <tree string="List Pengajuan Lupa Absen" edit="1" create="1">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="nsi"/>
+                <field name="state" widget="badge" decoration-success="state == 'approve' " decoration-warning="state == 'to_approve'" 
+                        decoration-danger= "state == 'refuse'" />
+                <button name="button_approve" string="Aprrove" type="object" class="oe_highlight" 
+                        states="to_approve" icon="fa-thumbs-up" groups="hr_attendance.group_hr_attendance_user"/>
+                <button name="button_refuse" string="Refuse" type="object" class="oe_highlight" 
+                        states="to_approve" icon="fa-times" groups="hr_attendance.group_hr_attendance_user"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="forget_in_or_out_form" model="ir.ui.view">
+        <field name="name">forget.in.or.out.form</field>
+        <field name="model">forget.in.out</field>
+        <field name="arch" type="xml">
+            <form string="Form Pengajuan Lupa Absen">
+                <header>
+                    <button name="button_to_approve" string="Send" type="object" class="oe_highlight" 
+                        attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,to_approve,approve"/>  
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h3>
+                            <field name="name"/>
+                        </h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" required="1"/>
+                            <field name="nsi" required="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="forget_in_out_action" model="ir.actions.act_window">
+        <field name="name">Form Pengajuan Lupa Absen</field>
+        <field name="res_model">forget.in.out</field>
+        <field name="view_mode">form</field>
+    </record>
+
+    <record id="denda_absensi_action" model="ir.actions.act_window">
+        <field name="name">List Denda Absensi Warga</field>
+        <field name="res_model">denda.absensi</field>
+        <field name="context">{'search_default_need_approve': 1}</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="list_forget_in_out_action" model="ir.actions.act_window">
+        <field name="name">List Pengajuan Lupa Absen</field>
+        <field name="res_model">forget.in.out</field>
+        <field name="context">{'search_default_need_approve': 1}</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="list_forget_in_out_user_action" model="ir.actions.act_window">
+        <field name="name">My List Pengajuan Lupa Absen</field>
+        <field name="res_model">forget.in.out</field>
+        <field name="domain">[('create_uid','=',uid)]</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="forget_absen_menu2" 
+        name="Foregt Absen"
+        sequence="10" 
+        parent="hr_attendance.menu_hr_attendance_root"/>
+    
+    <!-- <menuitem id="forget_in_out_menu" 
+        parent="forget_absen_menu2"
+        action="forget_in_out_action" 
+        sequence="50" 
+        name="Form Pengajuan Lupa Absen" /> -->
+    <menuitem id="denda_absensi_menu" 
+        parent="forget_absen_menu2"
+        action="denda_absensi_action" 
+        sequence="60"
+        name="List Denda Absensi Warga" />
+
+    <menuitem id="list_forget_in_out_menu" 
+        parent="forget_absen_menu2"
+        action="list_forget_in_out_action" 
+        sequence="60"
+        groups="hr_attendance.group_hr_attendance_manager" 
+        name="List Pengajuan Lupa Absen" />
+    
+    <menuitem id="list_forget_in_out_user_menu" 
+        parent="forget_absen_menu2"
+        action="list_forget_in_out_user_action" 
+        sequence="70" 
+        name="My List Pengajuan Lupa Absen" />
+</odoo>
+

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id='sequence_approve_spl' model='ir.sequence'>
+        <field name="name">Sequence Approve SPL</field>
+        <field name='code'>sequence.approve.spl</field>
+        <field name='active'>True</field>
+        <field name='suffix'>/APP-SPL/%(month)s/%(range_year)s</field>
+        <field name='padding'>5</field>
+        <field name='number_next'>1</field>
+        <field name="number_increment">1</field>
+        <field name="use_date_range">True</field>
+    </record>
+
+    <record id='sequence_refuse_spl' model='ir.sequence'>
+        <field name="name">Sequence refuse SPL</field>
+        <field name='code'>sequence.refuse.spl</field>
+        <field name='active'>True</field>
+        <field name='suffix'>/RFS-SPL/%(month)s/%(range_year)s</field>
+        <field name='padding'>5</field>
+        <field name='number_next'>1</field>
+        <field name="number_increment">1</field>
+        <field name="use_date_range">True</field>
+    </record>
+
+
+    <record id='sequence_approve_absensi' model='ir.sequence'>
+        <field name="name">Sequence Approve Absen</field>
+        <field name='code'>sequence.approve.absen</field>
+        <field name='active'>True</field>
+        <field name='suffix'>/APP-SPL/%(month)s/%(range_year)s</field>
+        <field name='padding'>5</field>
+        <field name='number_next'>1</field>
+        <field name="number_increment">1</field>
+        <field name="use_date_range">True</field>
+    </record>
+
+    <record id='sequence_refuse_absensi' model='ir.sequence'>
+        <field name="name">Sequence refuse Absen</field>
+        <field name='code'>sequence.refuse.absen</field>
+        <field name='active'>True</field>
+        <field name='suffix'>/RFS-SPL/%(month)s/%(range_year)s</field>
+        <field name='padding'>5</field>
+        <field name='number_next'>1</field>
+        <field name="number_increment">1</field>
+        <field name="use_date_range">True</field>
+    </record>
+</odoo>

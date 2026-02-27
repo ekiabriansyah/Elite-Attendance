@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wiz_report_craft_money" model='ir.ui.view'>
+        <field name="name">wiz.report.craft.money</field>
+        <field name="model">wiz.craft.money</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="from_date"/>
+                            <field name="to_date"/>
+                        </group>
+                        <group>
+                            <field name="all_employee"/>
+                            <!-- <field name="staff"/> -->
+                        </group>
+                        <label for="employee_ids" string="Employee"/>
+                        <field name="employee_ids"  widget='many2many_tags'/>
+                    </group>
+                    <footer>
+                        <button string="Print Pdf" name="generate_pdf" type="object" class="oe_highlight"/>
+                        <button string="Print Excel" name="generate_excel" type="object" class="oe_highlight"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="actions_wiz_craft_money" model='ir.actions.act_window'>
+        <field name="name"> Report Denda Absen </field>
+        <field name="res_model">wiz.craft.money</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem 
+        id="wiz_reporting_craft_money_menu"
+        name="Report Denda Absen"
+        action="actions_wiz_craft_money"
+        parent="menu_report_attendance_root"
+        sequence="60"/>
+</odoo>

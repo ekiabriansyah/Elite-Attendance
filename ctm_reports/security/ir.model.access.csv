@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_wiz_reporting_attendance,access_wiz_reporting_attendance,model_wiz_reporting_attendance,,1,1,1,1
+access_wiz_reporting_denda_absen,access_wiz_reporting_denda_absen,model_wiz_craft_money,,1,1,1,1

@@ -1,0 +1,940 @@
+<odoo>
+
+    <data>
+
+        <!-- View Tree -->
+
+        <record id="master_transfer_view_tree" model="ir.ui.view">
+            <field name="name">master.transfer.tree</field>
+            <field name="model">master.transfer</field>
+            <field name="arch" type="xml">
+                <tree string="Metode Pembayaran List">
+                    <!-- <field name="ref"/> -->
+                    <field name="name"/>
+                    <field name="bank"/>
+                    <field name="nomer_rekening"/>
+                    <!-- <field name="kode_barcode" widget='image'/> -->
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="bukti_transfer_view_tree" model="ir.ui.view">
+            <field name="name">bukti.transfer.tree</field>
+            <field name="model">bukti.transfer</field>
+            <field name="arch" type="xml">
+                <tree string="Bukti Pembayaran List">
+                    <field name="ref"/>
+                    <field name="emplo_ids"/>
+                    <field name="tagihan_ids"/>
+                    <field name="tujuan"/>
+                    <field name="metode_transfer"/>
+                    <field name="pemilik_rekening"/>
+                    <field name="upload_file" widget='image'/>
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="tagihan_bulanan_view_tree" model="ir.ui.view">
+            <field name="name">tagihan.bulanan.tree</field>
+            <field name="model">tagihan.bulanan</field>
+            <field name="arch" type="xml">
+                <tree string="Pembayaran List">
+                    <field name="ref"/>
+                    <field name="mastertagihan_id"/>
+                    <field name="date"/>
+                    <field name="price"/>
+                    <field name="total_amounts"/>
+                </tree>
+            </field>
+        </record>
+        
+
+        <record id="tagihan_bulanan_line_view_tree" model="ir.ui.view">
+            <field name="name">tagihan.bulanan.line.tree</field>
+            <field name="model">tagihan.bulanan.line</field>
+            <field name="arch" type="xml">
+                <tree string="Pembayaran List" create="false" edit="false">
+                    <field name="emplo_ids"/>
+                    <field name="tagihan_id"/>
+                    <field name="date"/>
+                    <field name="description"/>
+                    <field name="metode_pembayaran"/>
+                    <field name="price" string="Total Bayar"/>
+                    <field name="tagihan_status" widget="badge" decoration-success="tagihan_status == 'lunas' "/>
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="master_tagihan_view_tree" model="ir.ui.view">
+            <field name="name">master.tagihan.tree</field>
+            <field name="model">master.tagihan</field>
+            <field name="arch" type="xml">
+                <tree string="Master Tagihan List">
+                    <field name="name"/>
+                    <field name="price"/>
+                    <field name="status"/>
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="pengeluaran_view_tree" model="ir.ui.view">
+            <field name="name">pengeluaran.tree</field>
+            <field name="model">alur.kas</field>
+            <field name="arch" type="xml">
+                <tree string="Pengeluaran List" edit="1" create="1">
+                    <field name="ref"/>
+                    <field name="emplo_ids"/>
+                    <field name="date"/>
+                    <field name="total_amounts"/>
+                    <field name="state" widget="badge" decoration-success="state == 'approve' " decoration-warning="state == 'to_approve'" 
+                        decoration-danger= "state == 'refuse'" />
+                    <button name="button_approve" string="Aprroved" type="object" class="oe_highlight" 
+                        states="to_approve" icon="fa-thumbs-up" groups="hr_cluster.group_training_manager"/>
+                    <button name="button_refuse" string="Reject" type="object" class="oe_highlight" 
+                        states="to_approve" icon="fa-times" groups="hr_cluster.group_training_manager"/>
+                </tree>
+            </field>
+        </record>
+
+
+
+        <record id="pemasukan_view_tree" model="ir.ui.view">
+            <field name="name">pemasukan.tree</field>
+            <field name="model">alur.kas</field>
+            <field name="arch" type="xml">
+                <tree string="Pemasukan List" edit="1" create="1">
+                    <field name="ref"/>
+                    <field name="emplo_ids"/>
+                    <field name="date"/>
+                    <field name="total_amounts"/>
+                    <field name="state" widget="badge" decoration-success="state == 'approve' " decoration-warning="state == 'to_approve'" 
+                        decoration-danger= "state == 'refuse'" />
+                    <button name="button_approve" string="Aprroved" type="object" class="oe_highlight" 
+                        states="to_approve" icon="fa-thumbs-up" groups="hr_cluster.group_training_manager"/>
+                    <button name="button_refuse" string="Reject" type="object" class="oe_highlight" 
+                        states="to_approve" icon="fa-times" groups="hr_cluster.group_training_manager"/>
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="pengeluaran_line_view_tree" model="ir.ui.view">
+            <field name="name">pengeluaran.line.tree</field>
+            <field name="model">alur.kas.line</field>
+            <field name="arch" type="xml">
+                <tree string="Pengeluaran List" create="false" edit="false">
+                    <field name="masterproduct_id"/>
+                    <field name="alurkas_id"/>
+                    <field name="description"/>
+                    <field name="qty"/>
+                    <field name="price"/>
+                    <!-- <field name="masterproduct_id.satuan_ids.satuan"/> -->
+                    <field name="metode_pembelian"/>
+                    <field name="total" string="Total Harga"/>
+                    <!-- <field name="pembelian_status" widget="badge" decoration-success="pembelian_status == 'lunas' "/> -->
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="pemasukan_line_view_tree" model="ir.ui.view">
+            <field name="name">pemasukan.line.tree</field>
+            <field name="model">alur.kas.line</field>
+            <field name="arch" type="xml">
+                <tree string="Pemasukan List" create="false" edit="false">
+                    <field name="masterproduct_id"/>
+                    <field name="alurkas_id"/>
+                    <field name="description"/>
+                    <field name="qty"/>
+                    <field name="price"/>
+                    <!-- <field name="satuan_ids"/> -->
+                    <field name="metode_pembelian"/>
+                    <field name="total" string="Total Harga"/>
+                    <!-- <field name="pembelian_status" widget="badge" decoration-success="pembelian_status == 'lunas' "/> -->
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="master_product_view_tree" model="ir.ui.view">
+            <field name="name">master.product.tree</field>
+            <field name="model">master.product</field>
+            <field name="arch" type="xml">
+                <tree string="Master Product List">
+                    <field name="name"/>
+                    <field name="status"/>
+                    <field name="type_product" string='Type Product'/>
+                    <field name="price"/>
+                    <field name="variance_ids" widget="many2many_tags"/>
+                    <field name="satuan_ids" widget="many2many_tags"/>
+                    <field name="qty_product"/>
+                </tree>
+            </field>
+        </record>
+
+
+
+        <record id="master_variance_view_tree" model="ir.ui.view">
+            <field name="name">master.variance.tree</field>
+            <field name="model">master.variance</field>
+            <field name="arch" type="xml">
+                <tree string="Master Variance List">
+                    <field name="variance"/>
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="master_satuan_view_tree" model="ir.ui.view">
+            <field name="name">master.satuan.tree</field>
+            <field name="model">master.satuan</field>
+            <field name="arch" type="xml">
+                <tree string="Master Satuan List">
+                    <field name="satuan"/>
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="saldo_kas_line_view_tree" model="ir.ui.view">
+            <field name="name">saldo.kas.line.tree</field>
+            <field name="model">saldo.kas.line</field>
+            <field name="arch" type="xml">
+                <tree string="Saldo Kas List" create="false" edit="false">
+                    <field name="ref"/>
+                    <field name="status"/>
+                    <field name="employee"/>
+                    <field name="date"/>
+                    <field name="debit"/>
+                    <field name="credit"/>
+                    <field name="balance"/>
+                </tree>
+            </field>
+        </record>
+        
+
+
+
+        <record id="inventory_barang_view_tree" model="ir.ui.view">
+            <field name="name">inventory.barang.tree</field>
+            <field name="model">inventory.barang</field>
+            <field name="arch" type="xml">
+                <tree string="Inventory Barang List" edit="1" create="1">
+                    <field name="ref"/>
+                    <field name="date"/>
+                    <!-- <field name="satuan"/> -->
+                    <field name="remaks"/>
+                    <field name="state" widget="badge" decoration-success="state == 'approve' " decoration-warning="state == 'to_approve'" 
+                        decoration-danger= "state == 'refuse'" />
+                    <button name="button_approve" string="Aprroved" type="object" class="oe_highlight" 
+                        states="to_approve" icon="fa-thumbs-up" groups="hr_cluster.group_training_manager"/>
+                    <button name="button_refuse" string="Reject" type="object" class="oe_highlight" 
+                        states="to_approve" icon="fa-times" groups="hr_cluster.group_training_manager"/>
+                    <!-- <field name="total"/> -->
+                </tree>
+            </field>
+        </record>
+
+
+
+        <!-- View Form -->
+
+        <record id="master_transfer_view_form" model="ir.ui.view">
+            <field name="name">master.transfer.form</field>
+            <field name="model">master.transfer</field>
+            <field name="arch" type="xml">
+                <form string="Metode Pembayaran Form">
+                    <sheet>
+                        <!-- <div class="oe_title">
+                            <h1>
+                                <field name="ref"/>
+                            </h1>
+                        </div> -->
+                        <group string="Informasi">
+                            <group>
+                                <field name="name"/>
+                                <field name="bank"/>
+                                <field name="nomer_rekening"/>
+                                <field name="kode_barcode" widget='image'/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <!-- <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div> -->
+                </form>
+            </field>
+        </record>
+
+
+        <record id="bukti_transfer_view_form" model="ir.ui.view">
+            <field name="name">bukti.transfer.form</field>
+            <field name="model">bukti.transfer</field>
+            <field name="arch" type="xml">
+                <form string="Upload Bukti Pembayaran Form">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="ref"/>
+                            </h1>
+                        </div>
+                        <group string="Informasi">
+                            <group>
+                                <field name="emplo_ids"/>
+                                <field name="tagihan_ids"/>
+                                <field name="tujuan"/>
+                                <field name="pemilik_rekening"/>
+                                <field name="metode_transfer"/>
+                                <field name="upload_file" widget='image'/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <!-- <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div> -->
+                </form>
+            </field>
+        </record>
+
+
+        <record id="tagihan_bulanan_view_form" model="ir.ui.view">
+            <field name="name">tagihan.bulanan.form</field>
+            <field name="model">tagihan.bulanan</field>
+            <field name="arch" type="xml">
+                <form string="Pembayaran Form">
+                <!-- <header>
+                    <button name="action_print_tagihan" type="object" string="Print Tagihan" class="oe_highlight"/>
+                </header> -->
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="ref"/>
+                            </h1>
+                        </div>
+                        <group string="Informasi">
+                            <group>
+                                <field name="mastertagihan_id"/>
+                                <field name="price"/>
+                                <field name="date"/>
+                            </group>
+                            <group>
+                                <field name="total_amounts"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Pembayaran Bulanan">
+                                <group>
+                                    <field name="tagihan_line" mode="tree,kanban" nolabel="1" colspan="2">
+                                        <tree string="Pembayaran" editable="bottom">
+                                            <field name="emplo_ids"/>
+                                            <field name="date"/>
+                                            <field name="metode_pembayaran"/>
+                                            <field name="description"/>
+                                            <field name="price"/>
+                                        </tree>
+                                        <!-- <form string='Sesi'>
+                                            <group>
+                                                <field name="name"/>
+                                                <field name="partner_id"/>
+                                                <field name="start_date"/>
+                                                <field name="duration"/>
+                                                <field name="seats"/>
+                                            </group>
+                                        </form> -->
+                                    </field>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="master_tagihan_view_form" model="ir.ui.view">
+            <field name="name">master.tagihan.form</field>
+            <field name="model">master.tagihan</field>
+            <field name="arch" type="xml">
+                <form string="Master Tagihan Form">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" string='Nama Tagihan'/>
+                                <field name="price" string='Harga Tagihan'/>
+                                <field name="status" widget="radio"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="pengeluaran_view_form" model="ir.ui.view">
+            <field name="name">pengeluaran.form</field>
+            <field name="model">alur.kas</field>
+            <field name="arch" type="xml">
+                <form string="Pengeluaran Form">
+                    <header>
+                    <button name="button_to_approve" string="Send" type="object" class="oe_highlight" 
+                        attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,to_approve,approve"/>  
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="ref"/>
+                            </h1>
+                        </div>
+                        <group string="Informasi">
+                            <group>
+                                <field name="emplo_ids"/>
+                                <field name="date"/>
+                                <field name="status"/>
+                            </group>
+                            <group>
+                                <field name="total_qty"/>
+                                <field name="total_amounts"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="Pengeluaran" attrs="{'invisible': [('status', '!=', 'pengeluaran')]}">
+                                <group>
+                                    <field name="alurkas_line" mode="tree" nolabel="1" colspan="2">
+                                        <tree string="Pengeluaran" editable="bottom">
+                                            <field name="status" invisible="1"/>
+                                            <field name="masterproduct_id" domain="[('status', '=', status)]"/>
+                                            <field name="description"/>
+                                            <!-- <field name="qtybund"/> -->
+                                            <field name="metode_pembelian"/>
+                                            <!-- <field name="variance"/> -->
+                                            <field name="qty"/>
+                                            <field name="satuan_id"/>
+                                            <field name="price"/>
+                                            <field name="total" string="Total Harga"/>
+                                            <field name="qr_code" widget='image' class="oe_avatar"/>
+                                        </tree>
+                                        <!-- <form string='Sesi'>
+                                            <group>
+                                                <field name="name"/>
+                                                <field name="partner_id"/>
+                                                <field name="start_date"/>
+                                                <field name="duration"/>
+                                                <field name="seats"/>
+                                            </group>
+                                        </form> -->
+                                    </field>
+                                </group>
+                            </page>
+                            <page name="Pemasukan" attrs="{'invisible': [('status', '!=', 'pemasukan')]}">
+                                <group>
+                                    <field name="alurkas_line" mode="tree" nolabel="1" colspan="2">
+                                        <tree string="Pengeluaran" editable="bottom">
+                                            <field name="status" invisible="1"/>
+                                            <field name="masterproduct_id" domain="[('status', '=', status)]"/>
+                                            <field name="description"/>
+                                            <!-- <field name="qtybund"/> -->
+                                            <field name="metode_pembelian"/>
+                                            <!-- <field name="variance"/> -->
+                                            <field name="qty"/>
+                                            <field name="satuan_id"/>
+                                            <field name="price"/>
+                                            <field name="total" string="Total Harga"/>
+                                            <field name="qr_code" widget='image' class="oe_avatar"/>
+                                        </tree>
+                                        <!-- <form string='Sesi'>
+                                            <group>
+                                                <field name="name"/>
+                                                <field name="partner_id"/>
+                                                <field name="start_date"/>
+                                                <field name="duration"/>
+                                                <field name="seats"/>
+                                            </group>
+                                        </form> -->
+                                    </field>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+
+
+        <!-- <record id="pemasukan_view_form" model="ir.ui.view">
+            <field name="name">pemasukan.form</field>
+            <field name="model">alur.kas</field>
+            <field name="arch" type="xml">
+                <form string="Pemasukan Form">
+                    <header>
+                    <button name="button_to_approve" string="Send" type="object" class="oe_highlight" 
+                        attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,to_approve,approve"/>  
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="ref"/>
+                            </h1>
+                        </div>
+                        <group string="Informasi">
+                            <group>
+                                <field name="emplo_ids"/>
+                                <field name="date"/>
+                                <field name="status"/>
+                            </group>
+                            <group>
+                                <field name="total_qty"/>
+                                <field name="total_amounts"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Pemasukan">
+                                <group>
+                                    <field name="alurkas_line" mode="tree,kanban" nolabel="1" colspan="2">
+                                        <tree string="Pemasukan" editable="bottom">
+                                            <field name="masterproduct_id" domain="[('status', '=', 'pemasukan')]"/>
+                                            <field name="description"/>
+                                            
+                                            <field name="metode_pembelian"/>
+                                          
+                                            <field name="qty"/>
+                                            <field name="satuan_id"/>
+                                            <field name="price"/>
+                                            <field name="total" string="Total Harga"/>
+                                            <field name="qr_code" widget='image' class="oe_avatar"/>
+                                        </tree>
+                                    </field>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record> -->
+
+
+        <record id="inventory_barang_view_form" model="ir.ui.view">
+            <field name="name">inventory.barang.form</field>
+            <field name="model">inventory.barang</field>
+            <field name="arch" type="xml">
+                <form string="Inventory Barang Form">
+                    <header>
+                    <button name="button_to_approve" string="Send" type="object" class="oe_highlight" 
+                        attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,to_approve,approve"/>  
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="ref"/>
+                            </h1>
+                        </div>
+                        <group string="Informasi">
+                            <group>
+                                <field name="masterproduct_id"/>
+                                <field name="date"/>
+                                <field name="qty_bundle"/>
+                            </group>
+                            <group>
+                                <field name="remaks"/>
+                                <field name="satuan"/>
+                                <!-- <field name="total"/> -->
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Inventory">
+                                <group>
+                                    <field name="inventory_line" mode="tree,kanban" nolabel="1" colspan="2">
+                                        <tree string="Inventory Line" editable="bottom">
+                                            <field name="variance"/>
+                                            <field name="qty_master_product"/>
+                                            <!-- <field name="qty_id"/> -->
+                                            <field name="qty_variance"/>
+                                            <field name="balance"/>
+                                            <field name="hasil_bundle"/>
+                                            <!-- <field name="total" string="Total Harga"/> -->
+                                        </tree>
+                                    </field>
+                                </group>
+                            </page>
+                            <page string="Barcode">
+                                <group>
+                                    <field name="bundle_line" mode="tree,kanban" nolabel="1" colspan="2">
+                                        <tree string="Barcode" edit="false" create="false">
+                                            <field name="variance"/>
+                                            <field name="masterproduct_id"/>
+                                            <field name="qty_variance"/>
+                                            <!-- <field name="balance"/> -->
+                                            <field name="hasil_bundle"/>
+                                            <!-- <field name="price"/> -->
+                                            <!-- <field name="total" string="Total Harga"/> -->
+                                        </tree>
+                                    </field>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="master_product_view_form" model="ir.ui.view">
+            <field name="name">master.product.form</field>
+            <field name="model">master.product</field>
+            <field name="arch" type="xml">
+                <form string="Master Product Form">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" string='Nama Product'/>
+                                <field name="price" string='Harga Product'/>
+                                <field name="type_product" string='Type Product'/>
+                                <field name="status" options="{'horizontal':True}"/>
+                                <field name="variance_ids" widget="many2many_tags"/>
+                                <field name="satuan_ids" widget="many2many_tags"/>
+                                <field name="qty_product"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+
+        <record id="master_variance_view_form" model="ir.ui.view">
+            <field name="name">master.variance.form</field>
+            <field name="model">master.variance</field>
+            <field name="arch" type="xml">
+                <form string="Master Variance Form">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="variance" string='Nama Variance'/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="master_satuan_view_form" model="ir.ui.view">
+            <field name="name">master.satuan.form</field>
+            <field name="model">master.satuan</field>
+            <field name="arch" type="xml">
+                <form string="Master Satuan Form">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="satuan" string='Nama Satuan'/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+
+        <!-- <record id="master_product_inherit_form" model="ir.ui.view">
+            <field name="name">master.product.inherit.form</field>
+            <field name="model">master.product</field>
+            <field name="inherit_id" ref="hr_cluster.master_product_view_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='status_satuan']" position="after">
+                    <field name="qr_code" widget='image' class="oe_avatar"/>
+                </xpath>
+            </field>
+        </record> -->
+
+
+
+        <!-- View Search -->
+
+        <record id="tagihan_bulanan_line_view_search" model="ir.ui.view">
+            <field name="name">tagihan.bulanan.line.search</field>
+            <field name="model">tagihan.bulanan.line</field>
+            <field name="arch" type="xml">
+                <search string="Search Pembayaran">
+                    <field name="emplo_ids" string="Pembayaran" filter_domain="['|', ('emplo_ids', 'ilike', self)]"/>
+                    <!-- <field name="date"/> -->
+                    <!-- <filter name="my_courses" string="Tagihan Saya" domain="[('user_id', '=', uid)]"/> -->
+                    <group string="Group By">
+                        <filter name="responsible" string="Nama" context="{'group_by': 'emplo_ids'}"/>
+                    </group>
+                    <searchpanel>
+                        <field name="tagihan_id" icon="fa-signal" enable_counters="1"/>
+                    </searchpanel>
+                </search>
+            </field>
+        </record>
+
+
+        <record id="pengeluaran_line_view_search" model="ir.ui.view">
+            <field name="name">pengeluaran.line.search</field>
+            <field name="model">alur.kas.line</field>
+            <field name="arch" type="xml">
+                <search string="Search Pengeluaran">
+                    <field name="masterproduct_id" string="Pengeluaran" filter_domain="['|', ('masterproduct_id', 'ilike', self)]"/>
+                    <!-- <field name="date"/> -->
+                    <!-- <filter name="my_courses" string="Tagihan Saya" domain="[('user_id', '=', uid)]"/> -->
+                    <group string="Group By">
+                        <filter name="responsible" string="Nama" context="{'group_by': 'masterproduct_id'}"/>
+                    </group>
+                    <searchpanel>
+                        <field name="alurkas_id" icon="fa-signal" enable_counters="1"/>
+                    </searchpanel>
+                </search>
+            </field>
+        </record>
+
+
+        <record id="pemasukan_line_view_search" model="ir.ui.view">
+            <field name="name">pemasukan.line.search</field>
+            <field name="model">alur.kas.line</field>
+            <field name="arch" type="xml">
+                <search string="Search Pemasukan">
+                    <field name="masterproduct_id" string="" filter_domain="['|', ('masterproduct_id', 'ilike', self)]"/>
+                    <!-- <field name="date"/> -->
+                    <!-- <filter name="my_courses" string="Tagihan Saya" domain="[('user_id', '=', uid)]"/> -->
+                    <group string="Group By">
+                        <filter name="responsible" string="Nama" context="{'group_by': 'masterproduct_id'}"/>
+                    </group>
+                    <searchpanel>
+                        <field name="alurkas_id" icon="fa-signal" enable_counters="1"/>
+                    </searchpanel>
+                </search>
+            </field>
+        </record>
+
+
+        <!-- View Activity -->
+
+        <record id="tagihan_bulanan_view_activity" model="ir.ui.view">
+            <field name="name">tagihan.bulanan.activity</field>
+            <field name="model">tagihan.bulanan</field>
+            <field name="arch" type="xml">
+                <activity string="Pembayaran">
+                    <field name="id"/>
+                    <templates>
+                        <div t-name="activity-box">
+                            <div>
+                                <field name="mastertagihan_id" display="full"/>
+                                <field name="tagihan_line" muted="1" display="full"/>
+                            </div>
+                        </div>
+                    </templates>
+                </activity>
+            </field>
+        </record>
+
+
+        <record id="pengeluaran_view_activity" model="ir.ui.view">
+            <field name="name">pengeluaran.activity</field>
+            <field name="model">alur.kas</field>
+            <field name="arch" type="xml">
+                <activity string="Pengeluaran">
+                    <field name="id"/>
+                    <templates>
+                        <div t-name="activity-box">
+                            <div>
+                                <field name="emplo_ids" display="full"/>
+                                <field name="alurkas_line" muted="1" display="full"/>
+                            </div>
+                        </div>
+                    </templates>
+                </activity>
+            </field>
+        </record>
+
+
+        <record id="pemasukan_view_activity" model="ir.ui.view">
+            <field name="name">pemasukan.activity</field>
+            <field name="model">alur.kas</field>
+            <field name="arch" type="xml">
+                <activity string="Pemasukan">
+                    <field name="id"/>
+                    <templates>
+                        <div t-name="activity-box">
+                            <div>
+                                <field name="emplo_ids" display="full"/>
+                                <field name="alurkas_line" muted="1" display="full"/>
+                            </div>
+                        </div>
+                    </templates>
+                </activity>
+            </field>
+        </record>
+
+
+
+        <!-- View Action -->
+
+        <record id="tagihan_bulanan_action" model="ir.actions.act_window">
+            <field name="name">Pembayaran</field>
+            <field name="res_model">tagihan.bulanan</field>
+            <field name="view_mode">tree,form,activity</field>
+            <field name="help" type="html">
+                <p name="o_view_nocontent_smiling_face">
+                    Jangan Lupa Bayar Tagihan ...
+                </p>
+            </field>
+        </record>
+
+
+        <record id="tagihan_bulanan_line_action" model="ir.actions.act_window">
+            <field name="name">Pembayaran</field>
+            <field name="res_model">tagihan.bulanan.line</field>
+            <field name="view_mode">tree</field>
+            <field name="help" type="html">
+                <p name="o_view_nocontent_smiling_face">
+                    Jangan Lupa Bayar Tagihan ...
+                </p>
+            </field>
+        </record>
+
+
+        <record id="pengeluaran_action" model="ir.actions.act_window">
+            <field name="name">Pengeluaran</field>
+            <field name="res_model">alur.kas</field>
+            <field name="view_mode">tree,form,activity</field>
+            <field name="help" type="html">
+                <p name="o_view_nocontent_smiling_face">
+                    Pengeluaran Villa Mas Asri Setu ...
+                </p>
+            </field>
+            <field name="domain">[('status', '=', 'pengeluaran')]</field>
+            <field name="context">{'default_status':'pengeluaran'}</field>
+        </record>
+
+
+        <record id="pemasukan_action" model="ir.actions.act_window">
+            <field name="name">Pemasukan</field>
+            <field name="res_model">alur.kas</field>
+            <field name="view_mode">tree,form,activity</field>
+            <field name="help" type="html">
+                <p name="o_view_nocontent_smiling_face">
+                    Pemasukan Villa Mas Asri Setu ...
+                </p>
+            </field>
+            <field name="domain">[('status', '=', 'pemasukan')]</field>
+            <field name="context">{'default_status':'pemasukan'}</field>
+        </record>
+
+
+        <record id="pengeluaran_line_action" model="ir.actions.act_window">
+            <field name="name">Pengeluaran</field>
+            <field name="res_model">alur.kas.line</field>
+            <field name="view_mode">tree</field>
+            <field name="help" type="html">
+                <p name="o_view_nocontent_smiling_face">
+                    Pengeluaran Villa Mas Asri Setu ...
+                </p>
+            </field>
+            <field name="domain">[('status', '=', 'pengeluaran')]</field>
+            <field name="context">{'default_status':'pengeluaran'}</field>
+        </record>
+
+
+
+        <record id="pemasukan_line_action" model="ir.actions.act_window">
+            <field name="name">Pemasukan</field>
+            <field name="res_model">alur.kas.line</field>
+            <field name="view_mode">tree</field>
+            <field name="help" type="html">
+                <p name="o_view_nocontent_smiling_face">
+                    Pemasukan Villa Mas Asri Setu ...
+                </p>
+            </field>
+            <field name="domain">[('status', '=', 'pemasukan')]</field>
+            <field name="context">{'default_status':'pemasukan'}</field>
+        </record>
+
+
+        <record id="master_tagihan_action" model="ir.actions.act_window">
+            <field name="name">Tagihan</field>
+            <field name="res_model">master.tagihan</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+
+        <record id="master_product_action" model="ir.actions.act_window">
+            <field name="name">Product</field>
+            <field name="res_model">master.product</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+
+        <record id="master_variance_action" model="ir.actions.act_window">
+            <field name="name">Variance</field>
+            <field name="res_model">master.variance</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+
+        <record id="master_satuan_action" model="ir.actions.act_window">
+            <field name="name">Satuan</field>
+            <field name="res_model">master.satuan</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+
+        <record id="saldo_kas_action" model="ir.actions.act_window">
+            <field name="name">Saldo Kas</field>
+            <field name="res_model">saldo.kas.line</field>
+            <field name="view_mode">tree</field>
+        </record>
+
+
+        <record id="inventory_barang_action" model="ir.actions.act_window">
+            <field name="name">Inventory Barang</field>
+            <field name="res_model">inventory.barang</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+
+        <record id="master_transfer_action" model="ir.actions.act_window">
+            <field name="name">Metode Transfer</field>
+            <field name="res_model">master.transfer</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+
+        <record id="bukti_transfer_action" model="ir.actions.act_window">
+            <field name="name">Upload Bukti Transfer</field>
+            <field name="res_model">bukti.transfer</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>
+
+
+

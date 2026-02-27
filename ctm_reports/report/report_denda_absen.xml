@@ -1,0 +1,69 @@
+<odoo>
+
+    <template id="denda_absen_report_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <div class="row">
+                   <div class="col-12">
+                        <div class="text-center">
+                            <h2><strong>Reporting Denda Absen</strong></h2>
+                        </div>
+                        <div>
+                            <tr>
+                                <td>Periode : </td>
+                                <td>
+                                    <span t-esc="start_date.strftime('%d-%m-%Y')"/> - 
+                                    <span t-esc="end_date.strftime('%d-%m-%Y')"/>
+                                </td>
+                            </tr>
+                        </div>
+                        <div>
+                            <tr>
+                                <td>Total hari kerja : </td>
+                                <td><span t-esc="work"/></td>
+                            </tr>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-bordered" style="border-style: solid">
+                    <thead>
+                        <tr>
+                            <th><span>Nama</span></th>
+                            <th><span>Tanggal Awal</span></th>
+                            <th><span>Tanggal Akhir</span></th>
+                            <th><span>Nominal Denda</span></th>
+                            <th><span>Keterangan</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="employee" t-as="emp">
+                            <!-- <t t-set="leave" t-value="emp.env['hr.leave'].search([('employee_id', '=', emp.id), ('date_from', '&gt;=', start_date), ('date_to', '&lt;=', end_date)])"/> -->
+                            <!-- <t t-set="present" t-value="len(emp.filtered(lambda x : x.check_in.date() &gt;= start_date and x.check_in.date() &lt;= end_date))"/> -->
+                            <!-- <t t-set="total_days" t-value="abs((end_date - start_date).days)"/> -->
+                            <!-- <t t-set="sick" t-value="len(leave)"/> 
+                            <t t-set="permission" t-value="work - present - sick"/> 
+                            <t t-set="absen" t-value="sick + permission"/> -->
+                            <!-- <tr>
+                                <td colspan="7" class="text-center"><span t-field="stockcards.product_id.display_name"/></td>
+                            </tr> -->
+                            <tr>
+                                <td><span t-esc="emp.nama.name"/></td>
+                                <td><span t-esc="emp.tanggal_awal"/></td>
+                                <td><span t-esc="emp.tanggal_akhir"/></td>
+                                <td><span t-esc="emp.nominal"/></td>
+                                <td><span t-esc="emp.status"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="denda_absen_report">
+        <t t-call="web.html_container">
+            <t t-call="ctm_reports.denda_absen_report_document"/>
+        </t>
+    </template>
+
+</odoo>

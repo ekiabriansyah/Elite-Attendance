@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="pembayaran_employee_report_action" model="ir.actions.report">
+            <field name="name">Pembayaran Warga</field>
+            <field name="model">wiz.reporting.pembayaran</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hr_cluster.pembayaran_employee_report</field>
+            <field name="report_file">hr_cluster.pembayaran_employee_report</field>
+            <field name="print_report_name">'Report Pembayaran'</field>
+            <field name="binding_type">report</field>
+        </record>
+
+
+        <record id="report_tagihan_action" model="ir.actions.report">
+            <field name="name">Report Pembayaran</field>
+            <field name="model">tagihan.bulanan</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">hr_cluster.report_tagihan</field>
+            <field name="report_file">hr_cluster.report_tagihan</field>
+            <field name="binding_model_id" ref="model_tagihan_bulanan"/>
+            <field name="binding_view_types">report</field>
+        </record>
+
+
+        <record id="pengeluaran_employee_report_action" model="ir.actions.report">
+            <field name="name">Report Alur Kas</field>
+            <field name="model">wiz.reporting.pengeluaran</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hr_cluster.alurkas_report</field>
+            <field name="report_file">hr_cluster.alurkas_report</field>
+            <field name="print_report_name">'Report Pengeluaran'</field>
+            <field name="binding_type">report</field>
+        </record>
+
+
+         <record id="alurkas_report_xls_action" model="ir.actions.report">
+            <field name="name">Report Alur Kas</field>
+            <field name="model">alur.kas</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">hr_cluster.alurkas_xls_report</field>
+            <field name="report_file">hr_cluster.alurkas_xls_report</field>
+            <field name="binding_model_id" ref="model_alur_kas"/>
+            <field name="binding_view_types">report</field>
+        </record>
+
+
+        <record id="saldo_kas_report_action" model="ir.actions.report">
+            <field name="name">Saldo Kas</field>
+            <field name="model">wiz.reporting.saldo.kas</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hr_cluster.saldo_kas_report</field>
+            <field name="report_file">hr_cluster.saldo_kas_report</field>
+            <field name="print_report_name">'Report Saldo Kas'</field>
+            <field name="binding_type">report</field>
+        </record>
+
+
+        <record id="saldo_kas_report_xls" model="ir.actions.report">
+            <field name="name">Saldo Kas</field>
+            <field name="model">wiz.reporting.saldo.kas</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">hr_cluster.saldo_kas_report_xls</field>
+            <field name="report_file">hr_cluster.saldo_kas_report_xls</field>
+            <field name="binding_model_id" ref="model_saldo_kas"/>
+            <field name="binding_view_types">report</field>
+        </record>
+
+
+        <record id="bukti_transfer_report_action" model="ir.actions.report">
+            <field name="name">Report Bukti Transfer</field>
+            <field name="model">wiz.reporting.bukti.transfer</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hr_cluster.bukti_transfer_report</field>
+            <field name="report_file">hr_cluster.bukti_transfer_report</field>
+            <field name="print_report_name">'Report Bukti Transfer'</field>
+            <field name="binding_type">report</field>
+        </record>
+
+
+        <record id="inventory_barang_report_action" model="ir.actions.report">
+            <field name="name">Report Inventory Barang</field>
+            <field name="model">wiz.reporting.inventory.barang</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hr_cluster.inventory_barang_report</field>
+            <field name="report_file">hr_cluster.inventory_barang_report</field>
+            <field name="print_report_name">'Report Inventory Barang'</field>
+            <field name="binding_type">report</field>
+        </record>
+
+
+        <record id="inventory_barang_report_xls_action" model="ir.actions.report">
+            <field name="name">Report Inventory Barang</field>
+            <field name="model">wiz.reporting.inventory.barang</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">hr_cluster.inventory_barang_report_xls</field>
+            <field name="report_file">hr_cluster.inventory_barang_report_xls</field>
+            <field name="binding_model_id" ref="model_inventory_barang"/>
+            <field name="binding_view_types">report</field>
+        </record>
+
+
+        <record id="bukti_transfer_report_xls_action" model="ir.actions.report">
+            <field name="name">Report Bukti Transfer</field>
+            <field name="model">bukti.transfer</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">hr_cluster.bukti_transfer_report_xls</field>
+            <field name="report_file">hr_cluster.bukti_transfer_report_xls</field>
+            <field name="binding_model_id" ref="model_bukti_transfer"/>
+            <field name="binding_view_types">report</field>
+        </record>
+
+        <!-- <record id="pembayaran_employee_report_action_xlsx" model="ir.actions.report">
+            <field name="name">Report Pembayaran XLS</field>
+            <field name="model">wiz.reporting.pembayaran</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">hr_cluster.pembayaran_employee_report_xls</field>
+            <field name="report_file">hr_cluster.pembayaran_employee_report_xls</field>
+            <field name="binding_model_id" ref="model_wiz_reporting_pembayaran"/>
+            <field name="binding_type">report</field>
+        </record> -->
+
+
+</odoo>

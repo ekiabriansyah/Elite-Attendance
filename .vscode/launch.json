@@ -1,0 +1,21 @@
+
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Odoo Cluster",
+            "type": "debugpy",
+            "request": "launch",
+            "stopOnEntry": false,
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "C:/Users/ekiab/Projects/VirtualEnv/od16env/Scripts/python.exe"
+            },
+            "program": "C:/Users/ekiab/Projects/odoo/Source/odoo16/odoo-bin",
+            "args": ["--config=C:/Users/ekiab/Projects/odoo/Conf/odoo16_cluster.conf"]
+        }
+    ]
+}

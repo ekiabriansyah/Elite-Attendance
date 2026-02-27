@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- view config -->
+    <record id="ld_res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">ld.res.config.settings.view.form.inherit.hr.attendance</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="85"/>
+        <field name="inherit_id" ref="hr_attendance.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div/div[@name='overtime_settings']" position="after">
+                <h2>Work Time</h2>
+                <div class="row mt16 o_settings_container" name="worktime_settings">
+                    <!-- <div class="mt16 row" title="Count of extra hours is considered from this date. Potential extra hours prior to this date are not considered.">
+                        <label for="is_ramadhan" string="Is Ramadhan" class="col-3 col-lg-3 o_light_label"/>
+                        <field name="is_ramadhan" class="col-lg-3 p-0"/>
+                    </div> -->
+                    <div class="mt16 row" title="Count of extra hours is considered from this date. Potential extra hours prior to this date are not considered.">
+                        <div class="col-6">
+                            <label for="work_time" string="Work Time" class="col-6 col-lg-6 o_light_label"/>
+                            <field name="work_time" class="col-lg-3 p-0" attrs="{'required': [('hr_attendance_overtime', '=', True)]}" />Hours
+                        </div>
+                        <div class="col-6">
+                            <label for="max_hours_work" string="Maximal Work Time" class="col-6 col-lg-6 o_light_label"/>
+                            <field name="max_hours_work" class="col-lg-3 p-0"/>Hours
+                        </div>
+                    </div>
+                    <!-- <div class="mt16 row" title="Count of extra hours is considered from this date. Potential extra hours prior to this date are not considered.">
+                        <label for="max_hours_work" string="Maximal Work Time" class="col-3 col-lg-3 o_light_label"/>
+                        <field name="max_hours_work" class="col-lg-3 p-0"/>Hours
+                    </div> -->
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- view attendance list -->
+    <record id="hr_attendance_tree_inherit" model="ir.ui.view">
+        <field name="name">hr.attendance.tree.inherit</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+        <!-- <field name="priority">24</field> -->
+        <field name="arch" type="xml">
+            <xpath expr="field[@name='worked_hours']" position="after">
+                <field name="working_hours_status" decoration-warning="working_hours_status == 'not'" 
+                    decoration-danger= "working_hours_status == 'kurang'" decoration-success= "working_hours_status == 'aman'"
+                    optional="hide" groups="hr_attendance.group_hr_attendance_user"/>
+                <field name="min_working_hours" widget="float_time" decoration-danger="min_working_hours > 0"
+                    decoration-success= "working_hours_status == 'aman' and min_working_hours == 0"
+                    decoration-warning= "working_hours_status == 'not' and min_working_hours == 0"
+                    groups="hr_attendance.group_hr_attendance_user"
+                />
+                <field name="kategori_absen"/>
+                <field name="status_potong" optional="hide" widget="badge" groups="hr_attendance.group_hr_attendance_user"/>
+                <field name="checkout_type" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'approve' " decoration-warning="state == 'to_approve'" 
+                        decoration-danger= "state == 'refuse'" />
+                <button name="button_approve" string="Aprroved" type="object" class="oe_highlight" 
+                        states="to_approve" icon="fa-thumbs-up" groups="hr_working_hours.group_hr_working_hours_manager"/>
+                <button name="button_refuse" string="Reject" type="object" class="oe_highlight" 
+                        states="to_approve" icon="fa-times" groups="hr_working_hours.group_hr_working_hours_manager"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_attendance.hr_attendance_action_overview" model="ir.actions.act_window">
+        <field name="context">{'edit': False, 'create': False}</field>
+    </record>
+
+
+</odoo>

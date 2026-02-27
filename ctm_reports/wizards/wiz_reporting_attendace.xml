@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wiz_reporting_attendance_form" model="ir.ui.view">
+        <field name="name">wiz.reporting.attendance.form</field>
+        <field name="model">wiz.reporting.attendance</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="from_date"/>
+                            <field name="to_date"/>
+                        </group>
+                        <group>
+                            <field name="all_employee"/>
+                            <!-- <field name="staff"/> -->
+                        </group>
+                        <label for="employee_ids" string="Employee"/>
+                        <field name="employee_ids"  widget='many2many_tags'/>
+                    </group>
+                    <footer>
+                        <button string="Print Pdf" name="generate_pdf" type="object" class="oe_highlight"/>
+                        <button string="Print Excel" name="generate_excel" type="object" class="oe_highlight"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wiz_reporting_attendance" model="ir.actions.act_window">
+        <field name="name"> Report Attendance</field>
+        <field name="res_model">wiz.reporting.attendance</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_report_attendance_root"
+        name="Reporting"
+        parent="hr_attendance.menu_hr_attendance_root"
+        sequence="40"/>
+    
+    <menuitem
+        id="menu_hr_attendance_report2"
+        name="Reporting View"
+        parent="menu_report_attendance_root"
+        action="hr_attendance.hr_attendance_report_action"
+        groups="hr_attendance.group_hr_attendance_user"/>
+
+    <menuitem 
+        id="wiz_reporting_attendance_report_menu"
+        name="Report Attendance"
+        action="action_wiz_reporting_attendance"
+        parent="menu_report_attendance_root"
+        sequence="40"/>
+    
+    <delete id="hr_attendance.menu_hr_attendance_report" model="ir.ui.menu"/>
+
+</odoo>

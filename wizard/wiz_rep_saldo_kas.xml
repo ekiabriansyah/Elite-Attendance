@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wiz_reporting_saldo_kas_form" model="ir.ui.view">
+        <field name="name">wiz.reporting.saldo.kas.form</field>
+        <field name="model">wiz.reporting.saldo.kas</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="from_date"/>
+                            <field name="to_date"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button string="Print Pdf" name="generate_pdf" type="object" class="oe_highlight"/>
+                        <button string="Print Excel" name="generate_excel" type="object" class="oe_highlight"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="actions_rep_saldo_kas" model='ir.actions.act_window'>
+        <field name="name"> Report Saldo Kas </field>
+        <field name="res_model">wiz.reporting.saldo.kas</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+
+</odoo>

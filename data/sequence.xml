@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id='sequence_approve_pengeluaran' model='ir.sequence'>
+        <field name="name">Sequence Approve Pengeluaran</field>
+        <field name='code'>sequence.approve.out</field>
+        <field name='active'>True</field>
+        <field name='suffix'>/APP-OUT/%(month)s/%(range_year)s</field>
+        <field name='padding'>5</field>
+        <field name='number_next'>1</field>
+        <field name="number_increment">1</field>
+        <field name="use_date_range">True</field>
+    </record>
+
+    <record id='sequence_refuse_pengeluaran' model='ir.sequence'>
+        <field name="name">Sequence refuse Pengeluaran</field>
+        <field name='code'>sequence.refuse.out</field>
+        <field name='active'>True</field>
+        <field name='suffix'>/RJC-OUT/%(month)s/%(range_year)s</field>
+        <field name='padding'>5</field>
+        <field name='number_next'>1</field>
+        <field name="number_increment">1</field>
+        <field name="use_date_range">True</field>
+    </record>
+
+    <record id='sequence_approve_pemasukan' model='ir.sequence'>
+        <field name="name">Sequence Approve Pemasukan</field>
+        <field name='code'>sequence.approve.in</field>
+        <field name='active'>True</field>
+        <field name='suffix'>/APP-IN/%(month)s/%(range_year)s</field>
+        <field name='padding'>5</field>
+        <field name='number_next'>1</field>
+        <field name="number_increment">1</field>
+        <field name="use_date_range">True</field>
+    </record>
+
+    <record id='sequence_refuse_pemasukan' model='ir.sequence'>
+        <field name="name">Sequence refuse Pemasukan</field>
+        <field name='code'>sequence.refuse.in</field>
+        <field name='active'>True</field>
+        <field name='suffix'>/RJC-IN/%(month)s/%(range_year)s</field>
+        <field name='padding'>5</field>
+        <field name='number_next'>1</field>
+        <field name="number_increment">1</field>
+        <field name="use_date_range">True</field>
+    </record>
+
+    <record id='sequence_bukti_transfer' model='ir.sequence'>
+        <field name="name">Bukti Transfer</field>
+        <field name='code'>bukti.transfer</field>
+        <field name='active'>True</field>
+        <field name='suffix'>/BANK-TF/%(month)s/%(range_year)s</field>
+        <field name='padding'>5</field>
+        <field name='number_next'>1</field>
+        <field name="number_increment">1</field>
+        <field name="use_date_range">True</field>
+    </record>
+
+
+    <record id='sequence_inventory_barang' model='ir.sequence'>
+        <field name="name">Inventory Barang</field>
+        <field name='code'>inventory.barang</field>
+        <field name='active'>True</field>
+        <field name='suffix'>/INV-BR/%(month)s/%(range_year)s</field>
+        <field name='padding'>5</field>
+        <field name='number_next'>1</field>
+        <field name="number_increment">1</field>
+        <field name="use_date_range">True</field>
+    </record>
+</odoo>

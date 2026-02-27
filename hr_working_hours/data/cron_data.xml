@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record forcecreate="True" id="cron_forget_check_out" model="ir.cron">
+		<field name="name">Forget Check Out</field>
+		<field eval="True" name="active"/>
+		<field name="user_id" ref="base.user_admin"/>
+		<field name="interval_number">2</field>
+		<field name="interval_type">hours</field>
+		<field name="numbercall">-1</field>	
+		<field name="model_id" ref="hr_working_hours.model_hr_attendance"/>
+		<field name="state">code</field>
+		<field name="code">model.check_forget_check_out()</field>
+	</record>
+
+	<record forcecreate="True" id="cron_hr_attendance" model="ir.cron">
+		<field name="name">Approve To Absensi</field>
+		<field eval="True" name="active"/>
+		<field name="user_id" ref="base.user_admin"/>
+		<field name="interval_number">2</field>
+		<field name="interval_type">hours</field>
+		<field name="numbercall">-1</field>	
+		<field name="model_id" ref="hr_working_hours.model_hr_attendance"/>
+		<field name="state">code</field>
+		<field name="code">model.button_approve()</field>
+	</record>
+
+	<record forcecreate="True" id="denda_absen" model="ir.cron">
+		<field name="name">Denda Absensi</field>
+		<field eval="True" name="active"/>
+		<field name="user_id" ref="base.user_admin"/>
+		<field name="interval_number">2</field>
+		<field name="interval_type">hours</field>
+		<field name="numbercall">-1</field>	
+		<field name="model_id" ref="hr_working_hours.model_denda_absensi"/>
+		<field name="state">code</field>
+		<field name="code">model.check_absen()</field>
+	</record>
+</odoo>

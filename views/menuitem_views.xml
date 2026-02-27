@@ -1,0 +1,60 @@
+<odoo>
+
+
+    <!-- Menu Dashboard -->
+    <menuitem id="menu_dashboard_training_odoo" name="Pembayaran" web_icon="hr_cluster,static/description/icons5.png"/>
+    <menuitem id="menu_dashboard_training_odoo_alurkas" name="Alur Kas" web_icon="hr_cluster,static/description/icons1.png"/>
+    <menuitem id="menu_dashboard_master_transfer" name="Metode Pembayaran" web_icon="hr_cluster,static/description/icons2.png"/>
+    <menuitem id="menu_dashboard_inventory_barang" name="Inventory Barang" web_icon="hr_cluster,static/description/icons13.png"/>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_bar_training_odoo" name="Pembayaran" parent="menu_dashboard_training_odoo"/>
+    <menuitem id="menu_bar_training_odoo_alurkas" name="Alur Kas" parent="menu_dashboard_training_odoo_alurkas"/>
+    <menuitem id="menu_bar_training_odoo_inventory" name="Inventory Products" parent="menu_dashboard_inventory_barang"/>
+    <menuitem id="menu_bar_master_transfer" name="Metode Pembayaran" parent="menu_dashboard_master_transfer"/>
+    <menuitem id="menu_bar_bukti_transfer" name="Upload Bukti Transfer" parent="menu_dashboard_master_transfer"/>
+    <menuitem id="menu_bar_wiz_reporting_pembayaran" name="Reporting" parent="menu_dashboard_training_odoo" sequence="40"/>
+    <menuitem id="menu_bar_wiz_reporting_pengeluaran" name="Reporting" parent="menu_dashboard_training_odoo_alurkas" sequence="40"/>
+    <menuitem id="menu_bar_wiz_reporting_bukti_transfer" name="Reporting" parent="menu_dashboard_master_transfer" sequence="40"/>
+    <menuitem id="menu_bar_wir_reporting_inventory_barang" name="Reporting" parent="menu_dashboard_inventory_barang" sequence="40"/>
+    <!-- <menuitem id="menu_bar_wiz_reporting_pemasukan" name="Reporting" parent="menu_dashboard_training_odoo_alurkas" sequence="40"/> -->
+
+
+    <!-- <menuitem id="menu_item_wiz_reporting_pemasukan" name="Report Pemasukan" parent="menu_bar_wiz_reporting_pemasukan" action="actions_rep_pemasukan"/> -->
+    <menuitem id="menu_item_tagihan_bulanan" name="Pembayaran" parent="menu_bar_training_odoo" action="tagihan_bulanan_action"/>
+    <menuitem id="menu_item_tagihan_bulanan_line" name="Detail Pembayaran" parent="menu_bar_training_odoo" action="tagihan_bulanan_line_action"/>
+    <menuitem id="menu_item_pengeluaran" name="Pengeluaran" parent="menu_bar_training_odoo_alurkas" action="pengeluaran_action"/>
+    <menuitem id="menu_item_pengeluaran_line" name="Detail Pengeluaran" parent="menu_bar_training_odoo_alurkas" action="pengeluaran_line_action"/>
+    <menuitem id="menu_item_pemasukan" name="Pemasukan" parent="menu_bar_training_odoo_alurkas" action="pemasukan_action"/>
+    <menuitem id="menu_item_pemasukan_line" name="Detail Pemasukan" parent="menu_bar_training_odoo_alurkas" action="pemasukan_line_action"/>
+    <menuitem id="menu_item_metode_transfer" name="Metode Transfer" parent="menu_bar_master_transfer" action="master_transfer_action"/>
+    <menuitem id="menu_item_bukti_transfer" name="Upload Bukti Transfer" parent="menu_bar_bukti_transfer" action="bukti_transfer_action"/>
+
+
+    <menuitem id="menu_item_wiz_reporting_pembayaran" name="Report Pembayaran" parent="menu_bar_wiz_reporting_pembayaran" action="actions_rep_pembayaran"/>
+    <menuitem id="menu_item_wiz_reporting_pengeluaran" name="Report Alur Kas" parent="menu_bar_wiz_reporting_pengeluaran" action="actions_rep_pengeluaran"/>
+    <menuitem id="menu_item_wiz_reporting_saldo_kas" name="Report Saldo Kas" parent="menu_bar_wiz_reporting_pengeluaran" action="actions_rep_saldo_kas"/>
+    <menuitem id="menu_item_wiz_reporting_bukti_transfer" name="Report Bukti Transfer" parent="menu_bar_wiz_reporting_bukti_transfer" action="actions_rep_bukti_transfer"/>
+    <menuitem id="menu_item_wiz_inventory_barang" name="Report Inventory Barang" parent="menu_bar_wir_reporting_inventory_barang" action="actions_rep_inventory_barang"/>
+    <!-- <menuitem id="menu_item_training_session" name="Session" parent="menu_bar_training_odoo" action="training_session_action"/>
+    <menuitem id="menu_item_training_wizard" name="Add Attendees" parent="menu_bar_training_odoo" action="training_wizard_menu_list_action"/>
+    <menuitem id="menu_item_training_wizard_cron" name="Run Scheduler" parent="menu_bar_training_odoo" action="training_wizard_cron_action"/> -->
+
+    <!-- Menu Bar Konfigurasi -->
+    <menuitem id="menu_bar_configuration" name="Configuration" parent="menu_dashboard_training_odoo"/>
+    <menuitem id="menu_bar_training_odoo_saldokas" name="Saldo Kas" parent="menu_dashboard_training_odoo_alurkas"/>
+    <menuitem id="menu_bar_training_odoo_inventory" name="Inventory Barang" parent="menu_dashboard_inventory_barang"/>
+    <menuitem id="menu_bar_configuration_alurkas" name="Configuration" parent="menu_dashboard_training_odoo_alurkas"/>
+
+    <!-- Menu Item -->
+    <!-- <menuitem id="menu_item_training_instructor" name="Instructor" parent="menu_bar_configuration" action="training_instructor_action"/> -->
+    <menuitem id="menu_item_master_tagihan" name="Master Pembayaran" parent="menu_bar_configuration" action="master_tagihan_action"/>
+    <menuitem id="menu_item_master_alurkas" name="Master Products" parent="menu_bar_configuration_alurkas" action="master_product_action"/>
+    <menuitem id="menu_item_master_variance" name="Master Variance" parent="menu_bar_configuration_alurkas" action="master_variance_action"/>
+    <menuitem id="menu_item_master_satuan" name="Master Satuan" parent="menu_bar_configuration_alurkas" action="master_satuan_action"/>
+    <menuitem id="menu_item_saldo_kas" name="Saldo Kas" parent="menu_bar_training_odoo_saldokas" action="saldo_kas_action"/>
+    <menuitem id="menu_item_inventory" name="Inventory Barang" parent="menu_bar_training_odoo_inventory" action="inventory_barang_action"/>
+    <!-- <menuitem id="menu_item_instructor_tags" name="Instructor Tags" parent="menu_bar_configuration" action="base.action_partner_category_form"/> -->
+
+
+</odoo>

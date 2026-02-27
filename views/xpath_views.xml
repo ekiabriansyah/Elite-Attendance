@@ -1,0 +1,204 @@
+<odoo>
+
+
+
+    <record id="hr_employee_view_form_inherit" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <!-- <field name="priority">24</field> -->
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='mobile_phone']" position="before">
+                <label for="mobile_phone" string="No Rumah"/>
+            </xpath>
+            <xpath expr="//field[@name='mobile_phone']" position="attributes">
+                <attribute name="nolabel">1</attribute> 
+            </xpath>
+
+            <xpath expr="//field[@name='work_phone']" position="before">
+                <label for="work_phone" string="No Telphone"/>
+            </xpath>
+            <xpath expr="//field[@name='work_phone']" position="attributes">
+                <attribute name="nolabel">1</attribute> 
+            </xpath>
+
+            <xpath expr="//field[@name='work_email']" position="before">
+                <label for="work_email" string="Alamat Email"/>
+            </xpath>
+            <xpath expr="//field[@name='work_email']" position="attributes">
+                <attribute name="nolabel">1</attribute> 
+            </xpath>
+
+            <xpath expr="//field[@name='department_id']" position="before">
+                <label for="department_id" string="Blok Rumah"/>
+            </xpath>
+            <xpath expr="//field[@name='department_id']" position="attributes">
+                <attribute name="nolabel">1</attribute> 
+            </xpath>
+
+            <xpath expr="//field[@name='parent_id']" position="before">
+                <label for="parent_id" string="Ketua RT"/>
+            </xpath>
+            <xpath expr="//field[@name='parent_id']" position="attributes">
+                <attribute name="nolabel">1</attribute> 
+            </xpath>
+
+            <xpath expr="//field[@name='coach_id']" position="before">
+                <label for="coach_id" string="Ketua RW"/>
+            </xpath>
+            <xpath expr="//field[@name='coach_id']" position="attributes">
+                <attribute name="nolabel">1</attribute> 
+            </xpath>
+
+            <xpath expr="//field[@name='address_id']" position="attributes">
+            <attribute name="attrs">{'invisible': 1}</attribute>
+            </xpath> 
+
+            <xpath expr="//field[@name='work_location_id']" position="attributes">
+            <attribute name="attrs">{'invisible': 1}</attribute>
+            </xpath> 
+
+
+            <!-- <xpath expr="//field[@name='address_id']" position="before">
+                <label for="address_id" string="Alamat Rumah"/>
+            </xpath>
+            <xpath expr="//field[@name='address_id']" position="attributes">
+                <attribute name="in">1</attribute> 
+            </xpath>
+
+            <xpath expr="//field[@name='work_location_id']" position="before">
+                <label for="work_location_id" string="Alamat Lokasi"/>
+            </xpath>
+            <xpath expr="//field[@name='work_location_id']" position="attributes">
+                <attribute name="nolabel">1</attribute> 
+            </xpath> -->
+
+            <!-- <xpath expr="//field[@name='work_location_id']" position="after">
+                <field name="kartu_keluarga"/>
+            </xpath>
+
+            <xpath expr="//field[@name='kartu_keluarga']" position="after">
+                <field name="ktp"/>
+            </xpath> -->
+
+            <xpath expr="//field[@name='work_location_id']" position="after">
+                <field name="birthday" string="Tanggal Lahir"/>
+            </xpath>
+
+            <xpath expr="//field[@name='birthday']" position="after">
+                <field name="place_of_birth" string="Tempat lahir"/>
+            </xpath>
+
+            <xpath expr="//field[@name='place_of_birth']" position="after">
+                <field name="country_of_birth" string="Negara"/>
+            </xpath>
+
+            <xpath expr="//field[@name='country_of_birth']" position="after">
+                <field name="marital" string=" Status"/>
+            </xpath>
+
+            <xpath expr="//field[@name='marital']" position="after">
+                <field name="gender" string="Jenis Kelamin"/>
+            </xpath>
+
+            <xpath expr="//field[@name='gender']" position="after">
+                <field name="pembayaran" widget="many2many_tags" string="Pembayaran"/>
+            </xpath>
+
+            <xpath expr="//field[@name='pembayaran']" position="after">
+                <field name="permit_no" string="No KTP"/>
+            </xpath>
+
+            <xpath expr="//field[@name='permit_no']" position="after">
+                <field name="visa_no" string="No KK"/>
+            </xpath>
+
+            <xpath expr="//field[@name='visa_no']" position="after">
+                <field name="has_work_permit" string="Upload Berkas"/>
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <record id="hr_department_view_form_inherit" model="ir.ui.view">
+        <field name="name">hr.department.form.inherit</field>
+        <field name="model">hr.department</field>
+        <field name="inherit_id" ref="hr.view_department_form"/>
+        <!-- <field name="priority">24</field> -->
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <label for="name" string="Nama Blok"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="nolabel">1</attribute> 
+            </xpath>
+
+            <xpath expr="//field[@name='manager_id']" position="before">
+                <label for="manager_id" string="Nama RT"/>
+            </xpath>
+            <xpath expr="//field[@name='manager_id']" position="attributes">
+                <attribute name="nolabel">1</attribute> 
+            </xpath>
+
+            <xpath expr="//field[@name='parent_id']" position="attributes">
+                <attribute name="invisible">1</attribute> 
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- inherit atau merubah menuitem -->
+    
+    <record id="hr.menu_hr_root" model="ir.ui.menu">
+        <field name="name">Nama Warga</field>
+    </record>
+
+
+    <record id="mail.menu_root_discuss" model="ir.ui.menu">
+        <field name="name">Obrolan</field>
+    </record>
+
+
+    <record id="hr_attendance.menu_hr_attendance_root" model="ir.ui.menu">
+        <field name="name">Absensi</field>
+    </record>	
+    <record id="hr_attendance.menu_hr_attendance_attendances_overview" model="ir.ui.menu">
+        <field name="name">Absensi</field>
+    </record>
+    <record id="hr_attendance.menu_hr_attendance_view_attendances" model="ir.ui.menu">
+        <field name="name">Absensi</field>
+    </record>
+    <record id="ctm_reports.wiz_reporting_attendance_report_menu" model="ir.ui.menu">
+        <field name="name">Report Absensi</field>
+    </record>
+
+
+    <record id="hr.menu_hr_employee_payroll" model="ir.ui.menu">
+        <field name="name">Nama Warga</field>
+    </record>
+    <record id="hr.menu_hr_employee_user" model="ir.ui.menu">
+        <field name="name">Nama Warga</field>
+    </record>
+    <record id="hr.menu_config_employee" model="ir.ui.menu">
+        <field name="name">Nama Warga</field>
+    </record>
+
+
+    <record id="hr.menu_hr_department_tree" model="ir.ui.menu">
+        <field name="name">Rumah</field>
+    </record>
+    <record id="hr.menu_hr_department_kanban" model="ir.ui.menu">
+        <field name="name">Rumah</field>
+    </record>
+
+    <record id="base.menu_administration" model="ir.ui.menu">
+        <field name="web_icon">hr_cluster,static/description/icons12.png</field>
+    </record>
+
+    <record id="base.menu_management" model="ir.ui.menu">
+        <field name="web_icon">hr_cluster,static/description/icons14.png</field>
+    </record>
+
+
+</odoo>
