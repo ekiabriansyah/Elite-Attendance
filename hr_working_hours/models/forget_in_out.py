@@ -37,15 +37,11 @@ class ForgetInOrOut(models.Model):
                 rec.name = app
 
             d = rec.nsi
-            print('d', d)
             day_awal = rec.nsi.weekday()
-            print('day_awal', day_awal)
             work = int(rec.work_schedule.filtered(lambda act: act.dayofweek == str(day_awal) and act.day_period == 'morning').hour_from - 7)
             work1 = int(rec.work_schedule.filtered(lambda act: act.dayofweek == str(day_awal) and act.day_period == 'afternoon').hour_to - 7)
             hour_morn = time(work)
-            print('hour', hour_morn)
             hour_noon = time(work1)
-            print('hour_noon', hour_noon)
             standar = datetime.combine(d, hour_morn)
             standar1 = datetime.combine(d, hour_noon)
             attendance = rec.env['hr.attendance']

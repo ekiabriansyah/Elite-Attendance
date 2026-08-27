@@ -1,21 +1,21 @@
 
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Odoo Cluster",
+            "name": "odoo16",
             "type": "debugpy",
             "request": "launch",
-            "stopOnEntry": false,
+            "program": "C:\\Users\\Eki Abriansyah\\Projects\\odoo\\source\\odoo16\\odoo-bin",
             "console": "integratedTerminal",
-            "env": {
-                "PYTHONPATH": "C:/Users/ekiab/Projects/VirtualEnv/od16env/Scripts/python.exe"
-            },
-            "program": "C:/Users/ekiab/Projects/odoo/Source/odoo16/odoo-bin",
-            "args": ["--config=C:/Users/ekiab/Projects/odoo/Conf/odoo16_cluster.conf"]
+            "justMyCode": false,
+            "python": "C:\\Users\\Eki Abriansyah\\Projects\\VirtualEnv\\od16env\\Scripts\\python.exe",
+            "args": ["--config=C:\\Users\\Eki Abriansyah\\Projects\\odoo\\conf\\odoo16_cluster.conf"],
+            "env": { 
+                "PYTHONPATH": "C:\\Users\\Eki Abriansyah\\Projects\\odoo\\custom\\odoo16\\hr_cluster",
+                "DEBUGPY_PROCESS_SPAWN_TIMEOUT": "300" 
+            }
         }
     ]
 }

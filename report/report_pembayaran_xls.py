@@ -46,7 +46,7 @@ class PembayaranXlsx(models.AbstractModel):
         # att = self.env['hr.attendance'].sudo()
 
         fil_emp = emp.search([
-            ('emplo_ids', '=', employee_ids),
+            ('emplo_ids', 'in', employee_ids),
             ('date', '>=', start_date),
             ('date', '<=', end_date)
         ])

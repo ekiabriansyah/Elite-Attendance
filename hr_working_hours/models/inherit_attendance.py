@@ -150,22 +150,14 @@ class HrAttendanceInhe(models.Model):
         for rec in self.filtered(lambda x: x.check_in and x.check_out):
             day_in = rec.check_in + timedelta(hours=7)
             day_out = rec.check_out + timedelta(hours=7)
-            print('day in', day_in)
-            print('day out', day_out)
             day_awal = rec.check_in.weekday()
             day_akhir = day_out.weekday()
-            print('day_awal', day_awal)
-            print('day_akhir', day_akhir)
             work = int(rec.work_schedule.filtered(lambda act: act.dayofweek == str(day_awal) and act.day_period == 'afternoon').hour_from)
             work1 = int(rec.work_schedule.filtered(lambda act: act.dayofweek == str(day_akhir) and act.day_period == 'morning').hour_to)
             hour_morn = time(work)
-            print('hour', hour_morn)
             hour_noon = time(work1)
-            print('hour_noon', hour_noon)
             standar = datetime.combine(day_in, hour_morn)
-            print('standart 1', standar)
             standar1 = datetime.combine(day_out, hour_noon)
-            print('standart 2', standar1)
 
             if day_in and day_out:
                 if day_in >= standar and day_out <= standar1:
@@ -209,9 +201,6 @@ class DendaAbsensi(models.Model):
 
         start_date = date.today().replace(day=1)
         end_date = start_date+relativedelta(months=+1, day=1, days=-1)
-
-        print('============', start_date)
-        print('============', end_date)
 
         for i in warga:
             status_ronda = self.env['hr.attendance'].search([('employee_id', '=', i.ids), ('state', '=', 'approve'), ('kategori_absen', '=', 'absen1'), 

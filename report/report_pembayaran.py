@@ -21,7 +21,7 @@ class ReportStockCardPembayaran(models.AbstractModel):
         # att = self.env['hr.attendance'].sudo()
 
         fil_emp = emp.search([
-            ('emplo_ids', '=', employee_ids),
+            ('emplo_ids', 'in', employee_ids),
             ('date', '>=', start_date),
             ('date', '<=', end_date)
         ])
@@ -63,7 +63,6 @@ class ReportAlurKas(models.AbstractModel):
         ])
 
         p = float((end_date).strftime('%d'))
-        print('============', p)
         if p < 31:
             day = np.busday_count( start_date, end_date )
         else:
@@ -129,8 +128,8 @@ class ReportStockCardBuktiTransfer(models.AbstractModel):
         # att = self.env['hr.attendance'].sudo()
 
         fil_emp = emp.search([
-            ('emplo_ids', '=', employee_ids),
-            ('tagihan_ids', '=', tagihan_ids),
+            ('emplo_ids', 'in', employee_ids),
+            ('tagihan_ids', 'in', tagihan_ids),
         ])
 
         # p = float((end_date).strftime('%d'))

@@ -37,8 +37,8 @@ class BuktiTransferXlsx(models.AbstractModel):
         # att = self.env['hr.attendance'].sudo()
 
         fil_emp = emp.search([
-            ('emplo_ids', '=', employee_ids),
-            ('tagihan_ids', '=', tagihan_ids),
+            ('emplo_ids', 'in', employee_ids),
+            ('tagihan_ids', 'in', tagihan_ids),
         ])
 
         row = 0
